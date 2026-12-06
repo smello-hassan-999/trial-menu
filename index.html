@@ -15,7 +15,7 @@
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
 body{
   background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
   font-family:"SF Arabic","Geeza Pro","Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;
@@ -369,7 +369,7 @@ function heart(sz){
 /* ---------- product card ---------- */
 function priceHTML(it){
   if (it.op) return `<span class="now">${money(it.p)}</span><span class="cur">ج</span><span class="old">${money(it.op)}</span>`;
-  if (it.z) return `<span class="now">${money(it.base)}</span><span class="cur">ج</span><span class="old" style="text-decoration:none">· ${it.z.length} أحجام</span>`;
+  if (it.z) return `<span class="now">${money(it.base)}</span><span class="cur">– ${money(Math.max(...it.z.map(x=>x.p)))} ج</span>`;
   return `<span class="now">${money(it.p)}</span><span class="cur">ج</span>`;
 }
 function cardHTML(it){
@@ -715,7 +715,11 @@ function initSpy(){
         const id = en.target.id.replace('s-','');
         $$('.chip[data-go]').forEach(c=>c.classList.toggle('on', c.dataset.go===id));
         const on = $(`.chip[data-go="${id}"]`);
-        if (on) on.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+        const box = $('#chips');
+        if (on && box){
+          const r = on.getBoundingClientRect(), br = box.getBoundingClientRect();
+          box.scrollLeft += (r.left - br.left) - (br.width - r.width)/2;
+        }
         break;
       }
     }
