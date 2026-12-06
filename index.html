@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B1512">
+<title>منيو المؤمن — نسخة تجريبية</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://moamenpizza.com" crossorigin>
+<style>
+:root{
+  --bg:#FAF6F1; --card:#fff; --ink:#1B1512; --ink2:#4A3F38; --muted:#8A7E74;
+  --line:#EFE6DC; --accent:#D8392A; --accent-d:#B92C1F; --gold:#C89B4A; --soft:#F3EAE0;
+  --ok:#1E7A4B; --r:18px; --sh:0 2px 10px rgba(38,24,14,.06),0 10px 30px rgba(38,24,14,.05);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.55;
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; padding-bottom:calc(96px + var(--safe-b));
+  overscroll-behavior-y:contain;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+/* trial notice */
+.trialbar{background:#1B1512;color:#F6EEE6;font-size:11.5px;text-align:center;padding:6px 12px;letter-spacing:.2px}
+.trialbar b{color:#F2B23E;font-weight:600}
+
+/* app bar */
+.appbar{position:sticky;top:0;z-index:40;background:rgba(250,246,241,.92);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.appbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 14px}
+.brand{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,#D8392A,#8E1F16);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(216,57,42,.28)}
+.brand-name{font-weight:700;font-size:15.5px;letter-spacing:.1px}
+.brand-sub{font-size:10.5px;color:var(--muted);margin-top:-2px}
+.search{position:relative;flex:1 1 auto;min-width:0}
+.search svg{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:40px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 38px 0 34px;font-size:14px;outline:none;transition:.15s}
+.search input::placeholder{color:#A99C91}
+.search input:focus{border-color:#D9C8B6;box-shadow:0 0 0 3px rgba(216,57,42,.09)}
+.search .clr{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:none;place-items:center;color:var(--muted);font-size:16px}
+.search.has .clr{display:grid}
+.iconbtn{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;flex:0 0 auto}
+.iconbtn svg{width:19px;height:19px}
+.iconbtn .badge{position:absolute;top:-5px;inset-inline-start:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;display:none;place-items:center;padding:0 4px;box-shadow:0 2px 6px rgba(216,57,42,.4)}
+.iconbtn.has .badge{display:grid}
+
+/* chips */
+.chips{position:sticky;top:59px;z-index:35;background:rgba(250,246,241,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.chips-in{max-width:560px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:9px 14px;scrollbar-width:none;-ms-overflow-style:none}
+.chips-in::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+.chip .n{font-size:10.5px;color:var(--muted);font-weight:500}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on .n{color:rgba(255,255,255,.6)}
+.chip.fav.on{background:var(--accent);border-color:var(--accent)}
+
+/* hero */
+.hero{padding:18px 0 6px}
+.hero-kicker{font-size:11.5px;font-weight:700;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:27px;line-height:1.25;font-weight:800;letter-spacing:-.3px;margin-top:4px}
+.hero p{color:var(--muted);font-size:13.5px;margin-top:7px;max-width:34ch}
+.hero-stats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.stat b{font-size:13px;color:var(--ink)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+
+/* section head */
+.sec{padding-top:22px;scroll-margin-top:108px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sec-head h2{font-size:18px;font-weight:800;letter-spacing:-.2px}
+.sec-head .cnt{font-size:11.5px;color:var(--muted)}
+.sec-note{font-size:12px;color:var(--muted);margin:-4px 0 10px;background:var(--soft);border-radius:10px;padding:7px 10px}
+.legend{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+
+/* offer rail */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 14px 6px;margin:0 -14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ocard{flex:0 0 78%;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);position:relative;text-align:start}
+.ocard .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
+.ocard .ph img{width:100%;height:100%;object-fit:cover}
+.ocard .off{position:absolute;top:8px;inset-inline-start:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;box-shadow:0 3px 10px rgba(216,57,42,.35)}
+.ocard .bd{padding:10px 12px 12px}
+.ocard h3{font-size:15px;font-weight:700}
+.ocard .d{font-size:11.5px;color:var(--muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.ocard .ft{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.price{display:flex;align-items:baseline;gap:5px}
+.price .now{font-size:17px;font-weight:800;color:var(--accent)}
+.price .cur{font-size:10.5px;color:var(--muted)}
+.price .old{font-size:11.5px;color:#B3A69B;text-decoration:line-through}
+
+/* product list */
+.list{display:grid;gap:10px}
+.card{display:flex;gap:11px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:9px;box-shadow:var(--sh);position:relative;align-items:stretch;text-align:start;width:100%}
+.card .thumb{width:92px;height:92px;border-radius:13px;object-fit:cover;background:var(--soft);flex:0 0 auto}
+.card .body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.card h3{font-size:14.5px;font-weight:700;letter-spacing:-.1px;padding-inline-end:26px}
+.card .d{font-size:11.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+.card .add{height:32px;min-width:34px;padding:0 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;transition:.15s}
+.card .add:active{transform:scale(.96)}
+.card .add.sz{background:var(--soft);color:var(--ink)}
+.fav{position:absolute;top:7px;inset-inline-end:7px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(4px);z-index:2}
+.fav svg{width:15px;height:15px;fill:none;stroke:#B9ACA1;stroke-width:2}
+.fav.on svg{fill:var(--accent);stroke:var(--accent)}
+
+/* empty */
+.empty{text-align:center;padding:48px 16px;color:var(--muted)}
+.empty .big{font-size:34px;margin-bottom:8px}
+.empty h3{color:var(--ink);font-size:16px;font-weight:700;margin-bottom:5px}
+.sugg{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.sugg button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600}
+
+/* sticky cart bar */
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:45;padding:10px 14px calc(10px + var(--safe-b));pointer-events:none;transform:translateY(140%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.cartbar.show{transform:none}
+.cartbar-in{max-width:560px;margin:0 auto;pointer-events:auto;background:var(--ink);color:#fff;border-radius:16px;display:flex;align-items:center;gap:12px;padding:11px 13px;box-shadow:0 10px 30px rgba(20,10,4,.3)}
+.cartbar .n{background:rgba(255,255,255,.14);border-radius:9px;padding:5px 9px;font-size:12px;font-weight:700}
+.cartbar .t{flex:1 1 auto;font-size:13px;color:rgba(255,255,255,.72)}
+.cartbar .t b{display:block;font-size:15.5px;color:#fff;font-weight:800}
+.cartbar .go{background:var(--accent);border-radius:11px;padding:9px 16px;font-size:13.5px;font-weight:800}
+
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(24,14,8,.44);z-index:60;opacity:0;pointer-events:none;transition:opacity .24s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:70;background:var(--bg);border-radius:22px 22px 0 0;max-height:92vh;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .3s cubic-bezier(.2,.85,.2,1);box-shadow:0 -10px 40px rgba(20,10,4,.2)}
+.sheet.show{transform:none}
+.sheet-in{max-width:560px;margin:0 auto;width:100%;display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+.sheet-grip{width:38px;height:4px;border-radius:3px;background:#DCD0C4;margin:8px auto 0}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px;flex:0 0 auto}
+.sheet-head h2{font-size:16.5px;font-weight:800}
+.x{width:32px;height:32px;border-radius:50%;background:#EFE5DA;display:grid;place-items:center;font-size:15px;color:var(--ink2)}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 16px;flex:1 1 auto;min-height:0}
+.sheet-foot{flex:0 0 auto;border-top:1px solid var(--line);background:#fff;padding:10px 16px calc(12px + var(--safe-b))}
+.sheet-foot-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+
+/* quick view */
+.qv-ph{position:relative;margin:0 -16px 12px;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.qv-ph img{width:100%;height:100%;object-fit:cover}
+.qv-ph .fade{position:absolute;inset-inline:0;bottom:0;height:56px;background:linear-gradient(transparent,rgba(250,246,241,.9))}
+.qv h3{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.qv .d{color:var(--ink2);font-size:13px;margin-top:6px;line-height:1.6}
+.opt{margin-top:16px}
+.opt-l{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 13px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:7px;transition:.14s;min-height:44px}
+.pill .p{font-size:11.5px;color:var(--muted);font-weight:600}
+.pill.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.pill.on .p{color:rgba(255,255,255,.66)}
+.notein{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:13.5px;outline:none;min-height:44px}
+.notein:focus{border-color:#D9C8B6}
+.qty{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;height:46px}
+.qty button{width:42px;height:100%;font-size:19px;font-weight:600;color:var(--ink2);display:grid;place-items:center}
+.qty button:disabled{opacity:.3}
+.qty span{min-width:28px;text-align:center;font-weight:800;font-size:15px}
+.addbig{flex:1 1 auto;height:46px;border-radius:12px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.addbig:disabled{background:#D8CCC0;color:#fff}
+.addbig:active{transform:scale(.99)}
+
+/* cart */
+.line{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.line img{width:54px;height:54px;border-radius:11px;object-fit:cover;background:var(--soft);flex:0 0 auto}
+.line .b{flex:1 1 auto;min-width:0}
+.line .nm{font-size:13.5px;font-weight:700}
+.line .mt{font-size:11.5px;color:var(--muted);margin-top:2px}
+.line .lp{font-size:13px;font-weight:800;margin-top:4px}
+.line .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;background:#fff;height:34px;overflow:hidden}
+.line .stepper button{width:32px;height:100%;font-size:16px;display:grid;place-items:center;color:var(--ink2)}
+.line .stepper span{min-width:22px;text-align:center;font-size:13px;font-weight:700}
+.line .rm{font-size:11px;color:var(--muted);text-decoration:underline;margin-top:6px}
+.mode{display:flex;background:#F0E7DD;border-radius:12px;padding:3px;gap:3px;margin:14px 0 4px}
+.mode button{flex:1;height:38px;border-radius:9px;font-size:13px;font-weight:700;color:var(--ink2)}
+.mode button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(30,16,8,.1)}
+.field{margin-top:12px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:13.5px;outline:none;min-height:44px}
+.field input:focus,.field textarea:focus{border-color:#D9C8B6}
+.zonebtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;min-height:44px;text-align:start}
+.zonebtn .fee{font-size:12px;color:var(--muted);font-weight:600}
+.zonebtn.sel{border-color:#C9B7A5}
+.sum{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.sum .r{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);padding:3px 0}
+.sum .r.tot{border-top:1px dashed var(--line);margin-top:7px;padding-top:9px;font-size:15.5px;font-weight:800;color:var(--ink)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.pay{display:flex;gap:8px;margin-top:6px}
+.pay button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-size:12.5px;font-weight:700;min-height:44px}
+.pay button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.zsearch{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:10px;outline:none;min-height:44px}
+.zrow{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:start}
+.zrow .f{font-size:12px;color:var(--muted);font-weight:600}
+.zrow.on{color:var(--accent);font-weight:700}
+.toast{position:fixed;inset-inline:0;bottom:calc(96px + var(--safe-b));z-index:90;display:flex;justify-content:center;pointer-events:none}
+.toast div{background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(20,10,4,.25);opacity:0;transform:translateY(8px);transition:.22s}
+.toast.show div{opacity:1;transform:none}
+.foot{padding:26px 0 10px;color:var(--muted);font-size:11.5px;text-align:center;line-height:1.7}
+.foot b{color:var(--ink2)}
+.skel{background:linear-gradient(90deg,#EFE6DC 25%,#F7F0E8 37%,#EFE6DC 63%);background-size:400% 100%;animation:sh 1.3s infinite}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+@media(min-width:600px){.list{grid-template-columns:1fr 1fr}.ocard{flex-basis:56%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="trialbar">نسخة تجريبية للتصميم — <b>مش الموقع الرسمي</b> للمطعم</div>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <div class="brand-mark">م</div>
+      <div>
+        <div class="brand-name">المؤمن</div>
+        <div class="brand-sub">فاست فود · السويس</div>
+      </div>
+    </div>
+    <div class="search" id="searchWrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث في المنيو…" aria-label="ابحث في المنيو">
+      <button class="clr" id="qclr" aria-label="مسح البحث">✕</button>
+    </div>
+    <button class="iconbtn" id="cartBtn" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<nav class="chips" aria-label="الأقسام">
+  <div class="chips-in" id="chips"></div>
+</nav>
+
+<main class="wrap" id="main">
+  <section class="hero" id="hero">
+    <div class="hero-kicker">منيو المؤمن</div>
+    <h1>بيتزا وكريب وفطاير<br>على مزاجك</h1>
+    <p>كل الأصناف والأسعار زي منيو المطعم. اختار أصنافك وابعت طلبك على واتساب في ثانية.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="dot"></span><b id="statItems">115</b> صنف</div>
+      <div class="stat"><b id="statCats">17</b> قسم</div>
+      <div class="stat">توصيل للسويس</div>
+    </div>
+  </section>
+  <div id="content"></div>
+  <div class="foot">
+    <b>منيو المؤمن</b> — السويس، شارع عمائر صيدلية، أمام صيدلية العرب<br>
+    الأصناف والأسعار منقولة من منيو المطعم المطبوع وممكن تتغير.<br>
+    صفحة تجريبية للتصميم، مش تابعة للمطعم ولا الموقع الرسمي.
+  </div>
+</main>
+
+<div class="cartbar" id="cartbar">
+  <div class="cartbar-in">
+    <div class="n" id="barCount">0</div>
+    <div class="t">الإجمالي<b id="barTotal">0 ج</b></div>
+    <button class="go" id="barGo">عرض السلة</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="qv" role="dialog" aria-modal="true" aria-label="تفاصيل الصنف">
+  <div class="sheet-in">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2>تفاصيل الصنف</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="sheet-body" id="qvBody"></div>
+    <div class="sheet-foot"><div class="sheet-foot-in" id="qvFoot"></div></div>
+  </div>
+</div>
+
+<div class="sheet" id="cart" role="dialog" aria-modal="true" aria-label="السلة">
+  <div class="sheet-in">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2 id="cartTitle">السلة</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="sheet-body" id="cartBody"></div>
+    <div class="sheet-foot"><div class="sheet-foot-in" id="cartFoot"></div></div>
+  </div>
+</div>
+
+<div class="sheet" id="zones" role="dialog" aria-modal="true" aria-label="منطقة التوصيل">
+  <div class="sheet-in">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head"><h2>منطقة التوصيل</h2><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="sheet-body" id="zoneBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div></div></div>
+
+<script>
+const DATA = {"sections":[{"id":"offers","title":"العروض","note":"عروض لفترة محدودة","items":[{"n":"عرض الكينج","d":"بافلو برجر + فرايز + بيج كولا","ph":"https://moamenpizza.com/assets/2G52JEXD.jpg","p":130,"op":160,"h":0,"r":0,"off":1},{"n":"كريب القنبلة","d":"كريب اكستريم فراخ + بيج كولا + فرايز","ph":"https://moamenpizza.com/assets/QHZ2OE6Y.jpg","p":185,"op":220,"h":0,"r":0,"off":1},{"n":"الكومبو","d":"٦ قطع فرايد تشيكن + فرايز + أرز بسمتي + عيش كيزر + صوص شيدر + بيج كولا","ph":"https://moamenpizza.com/assets/PPKPR3TP.jpg","p":190,"op":235,"h":0,"r":0,"off":1},{"n":"عرض رانش","d":"بيتزا رانش وسط + بيج كولا","ph":"https://moamenpizza.com/assets/QH5BEQNN.jpg","p":175,"op":205,"h":0,"r":0,"off":1},{"n":"مايتي كراش","d":"كريب مايتي زينجر + فرايز + بيج كولا","ph":"https://moamenpizza.com/assets/KG35FLKQ.jpg","p":185,"op":225,"h":0,"r":0,"off":1},{"n":"دبل بيتزا","d":"بيتزا تشيكن بيستو وسط + بيتزا تشيكن فاهيتا وسط + ٢ بيج كولا","ph":"https://moamenpizza.com/assets/5HAR6EGR.jpg","p":355,"op":425,"h":0,"r":0,"off":1},{"n":"كريب على مزاجك","d":"كريب سوبريم فراخ + كريب ميكس فراخ + ٢ بيج كولا","ph":"https://moamenpizza.com/assets/MOPLPISX.jpg","p":300,"op":360,"h":0,"r":0,"off":1}]},{"id":"burger","title":"برجر لحوم","note":"كل أنواع البرجر بتتقدم مع بطاطس مقلية","legend":"الأسعار: سنجل · دوبل","items":[{"n":"برجر كلاسيك","d":"برجر هاند 200 جم محشية جبنة وشيدر وصوص بيج تيستي","ph":"https://moamenpizza.com/assets/ORZMUAOX.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":135},{"l":"دوبل","p":185}]},{"n":"بيج سموك","d":"برجر هاند 200 جم محشية جبنة وبيف بيكون وصوص بيج تيستي","ph":"https://moamenpizza.com/assets/AYQY6IEP.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":145},{"l":"دوبل","p":185}]},{"n":"بافلو برجر","d":"برجر هاند 200 جم محشية جبنة ومشروم وشيدر وصوص تكساس","ph":"https://moamenpizza.com/assets/2UGZT232.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":145},{"l":"دوبل","p":185}]},{"n":"سنايبر برجر","d":"برجر هاند 200 جم محشية جبنة وسلامي وصوص بيج تيستي وشيدر","ph":"https://moamenpizza.com/assets/LUCKZQW7.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":145},{"l":"دوبل","p":185}]},{"n":"ميجا برجر","d":"برجر هاند 200 جم محشية جبنة وقطع فراخ مشوية وشيدر وصوص تكساس","ph":"https://moamenpizza.com/assets/K777JNW3.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":155},{"l":"دوبل","p":195}]},{"n":"تريو برجر","d":"برجر هاند 200 جم محشية جبنة وصوابع موزاريلا وبيف بيكون وصوص بيج تيستي","ph":"https://moamenpizza.com/assets/YX3H435F.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":155},{"l":"دوبل","p":195}]},{"n":"برجر بايتس","d":"برجر هاند 200 جم محشية جبنة وصوابع شيدر مقلية وسلامي وصوص تكساس","ph":"https://moamenpizza.com/assets/56B6ONDY.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":150},{"l":"دوبل","p":190}]},{"n":"برجر رينج","d":"برجر هاند 200 جم محشية جبنة واونيون رينج وصوص تكساس","ph":"https://moamenpizza.com/assets/ZUVORH6I.jpg","h":1,"r":0,"z":[{"l":"سنجل","p":145},{"l":"دوبل","p":190}]}]},{"id":"fried","title":"فرايد تشيكن","note":"كل أنواع الفرايد بتتقدم مع بطاطس مقلية","legend":"","items":[{"n":"هالبينو تشيكن","d":"قطع فرايد تشيكن ومشوي وفلفل هالبينو وصوص زنجر","ph":"https://moamenpizza.com/assets/3QKXDUTF.jpg","h":1,"r":0,"p":145},{"n":"فرايد تشيكن رانش","d":"فرايد تشيكن وسلامي وصوص رانش وجبنة شيدر","ph":"https://moamenpizza.com/assets/ERDAF7VX.jpg","h":1,"r":0,"p":145},{"n":"فرايد تشيكن باربيكيو","d":"فرايد تشيكن وصوابع موزاريلا وتركي مدخن وباربيكيو","ph":"https://moamenpizza.com/assets/ZMUUYS7R.jpg","h":1,"r":0,"p":145},{"n":"مايتي زنجر فرايد تشيكن","d":"فرايد تشيكن حار وسلامي وجبنة شيدر وفلفل هالبينو وصوص زنجر","ph":"https://moamenpizza.com/assets/U7LSBRCU.jpg","h":1,"r":0,"p":145},{"n":"فرايد بايتس","d":"فرايد تشيكن وصوابع شيدر مقلية وبيف بيكون وصوص تكساس","ph":"https://moamenpizza.com/assets/B26ABZXW.jpg","h":1,"r":0,"p":150},{"n":"شيزي زنجر","d":"قطع فرايد تشيكن وصوابع موزاريلا وشيدر وصوص زنجر","ph":"https://moamenpizza.com/assets/6VCA6VOP.jpg","h":1,"r":0,"p":155}]},{"id":"pizza-sea","title":"بيتزا بحريات","note":"","legend":"الأسعار: صغير · وسط · كبير","items":[{"n":"تونة قطع","d":"","ph":"https://moamenpizza.com/assets/CHF5FKHS.jpg","h":1,"r":0,"z":[{"l":"صغير","p":205},{"l":"وسط","p":225},{"l":"كبير","p":260}]},{"n":"جمبري","d":"","ph":"https://moamenpizza.com/assets/Y2AFD2SI.jpg","h":1,"r":0,"z":[{"l":"صغير","p":260},{"l":"وسط","p":305},{"l":"كبير","p":410}]},{"n":"سي فود","d":"جمبري وكابوريا، مع اختيار صوص رانش أو زنجر","ph":"https://moamenpizza.com/assets/EENLDU2U.jpg","h":1,"r":0,"z":[{"l":"صغير","p":270},{"l":"وسط","p":315},{"l":"كبير","p":420}]}]},{"id":"pizza-cheese","title":"بيتزا جن","note":"","legend":"الأسعار: صغير · وسط · كبير","items":[{"n":"مارجريتا","d":"جبنة وخضروات","ph":"https://moamenpizza.com/assets/MLJXCLUI.jpg","h":1,"r":0,"z":[{"l":"صغير","p":130},{"l":"وسط","p":145},{"l":"كبير","p":180}]},{"n":"تشيز لافرز","d":"موزاريلا ورومي وجبنة شيدر وشرائح ريكفورد وشرائح شيدر","ph":"https://moamenpizza.com/assets/UI7CTDRI.jpg","h":1,"r":0,"z":[{"l":"صغير","p":150},{"l":"وسط","p":170},{"l":"كبير","p":210}]}]},{"id":"pizza-meat","title":"بيتزا لحوم","note":"","legend":"الأسعار: صغير · وسط · كبير","items":[{"n":"سجق اسكندراني","d":"","ph":"https://moamenpizza.com/assets/GZV3VILV.jpg","h":1,"r":0,"z":[{"l":"صغير","p":150},{"l":"وسط","p":165},{"l":"كبير","p":195}]},{"n":"سوسيس","d":"","ph":"https://moamenpizza.com/assets/APHUDPIP.jpg","h":1,"r":0,"z":[{"l":"صغير","p":150},{"l":"وسط","p":170},{"l":"كبير","p":205}]},{"n":"مفروم","d":"","ph":"https://moamenpizza.com/assets/ETIU7GHV.jpg","h":1,"r":0,"z":[{"l":"صغير","p":165},{"l":"وسط","p":180},{"l":"كبير","p":230}]},{"n":"بسطرمة","d":"","ph":"https://moamenpizza.com/assets/VADFDXJ3.jpg","h":1,"r":0,"z":[{"l":"صغير","p":160},{"l":"وسط","p":175},{"l":"كبير","p":230}]},{"n":"سجق بلدي","d":"","ph":"https://moamenpizza.com/assets/7IK3QCGY.jpg","h":1,"r":0,"z":[{"l":"صغير","p":165},{"l":"وسط","p":185},{"l":"كبير","p":220}]},{"n":"شاورما","d":"","ph":"https://moamenpizza.com/assets/N4MWHNER.jpg","h":1,"r":0,"z":[{"l":"صغير","p":180},{"l":"وسط","p":210},{"l":"كبير","p":255}]},{"n":"سلامي","d":"","ph":"https://moamenpizza.com/assets/S4UMLWBL.jpg","h":1,"r":0,"z":[{"l":"صغير","p":155},{"l":"وسط","p":175},{"l":"كبير","p":225}]},{"n":"سوبر سوبريم","d":"بسطرمة وسوسيس ومشروم","ph":"https://moamenpizza.com/assets/IQFSIA2Y.jpg","h":1,"r":0,"z":[{"l":"صغير","p":155},{"l":"وسط","p":175},{"l":"كبير","p":225}]},{"n":"فور سيزون","d":"رب بسطرمة ورب مشروم ورب سوسيس ورب سجق","ph":"https://moamenpizza.com/assets/FP7ZSZZ6.jpg","h":1,"r":0,"z":[{"l":"صغير","p":155},{"l":"وسط","p":175},{"l":"كبير","p":230}]},{"n":"كوكتيل لحوم","d":"سوسيس ومشروم وسجق","ph":"https://moamenpizza.com/assets/MTRUWJDD.jpg","h":1,"r":0,"z":[{"l":"صغير","p":150},{"l":"وسط","p":175},{"l":"كبير","p":225}]},{"n":"لحوم مدخنة","d":"بسطرمة وسلامي ورومي مدخن وسوسيس","ph":"https://moamenpizza.com/assets/ETZSPEP6.jpg","h":1,"r":0,"z":[{"l":"صغير","p":155},{"l":"وسط","p":175},{"l":"كبير","p":225}]},{"n":"جريمة","d":"شاورما لحمة وبرجر هاند وسلامي وصوص بيج تيستي","ph":"https://moamenpizza.com/assets/HWZDA3DF.jpg","h":1,"r":0,"z":[{"l":"وسط","p":210},{"l":"كبير","p":260}]}]},{"id":"pizza-chicken","title":"بيتزا فراخ","note":"","legend":"الأسعار: صغير · وسط · كبير","items":[{"n":"فراخ","d":"","ph":"https://moamenpizza.com/assets/Y2KKV2QR.jpg","h":1,"r":0,"z":[{"l":"صغير","p":160},{"l":"وسط","p":180},{"l":"كبير","p":245}]},{"n":"فاهيتا فراخ","d":"","ph":"https://moamenpizza.com/assets/4VTNSDDQ.jpg","h":1,"r":0,"z":[{"l":"صغير","p":170},{"l":"وسط","p":200},{"l":"كبير","p":265}]},{"n":"شيش طاووق","d":"","ph":"https://moamenpizza.com/assets/2NUNOFD5.jpg","h":1,"r":0,"z":[{"l":"صغير","p":170},{"l":"وسط","p":195},{"l":"كبير","p":250}]},{"n":"كوكتيل فراخ","d":"فراخ ورومي مدخن وشيش","ph":"https://moamenpizza.com/assets/X2OB6NYM.jpg","h":1,"r":0,"z":[{"l":"صغير","p":175},{"l":"وسط","p":195},{"l":"كبير","p":265}]},{"n":"سوبريم","d":"فراخ وبسطرمة ومشروم","ph":"https://moamenpizza.com/assets/CNSPFCKY.jpg","h":1,"r":0,"z":[{"l":"صغير","p":165},{"l":"وسط","p":190},{"l":"كبير","p":250}]},{"n":"تشيكن رانش","d":"فراخ مع صوص رانش","ph":"https://moamenpizza.com/assets/GRYBSITR.jpg","h":1,"r":0,"z":[{"l":"صغير","p":165},{"l":"وسط","p":190},{"l":"كبير","p":260}]},{"n":"تشيكن باربيكيو","d":"فراخ بصوص باربيكيو وسلامي","ph":"https://moamenpizza.com/assets/VLXOAZ3O.jpg","h":1,"r":0,"z":[{"l":"صغير","p":170},{"l":"وسط","p":195},{"l":"كبير","p":260}]},{"n":"المؤمن","d":"فراخ وبسطرمة وميكس جبن","ph":"https://moamenpizza.com/assets/NAOMVSY2.jpg","h":1,"r":0,"z":[{"l":"صغير","p":170},{"l":"وسط","p":190},{"l":"كبير","p":260}]},{"n":"تشيكن كرانشي","d":"","ph":"https://moamenpizza.com/assets/FRPK7INB.jpg","h":1,"r":0,"z":[{"l":"صغير","p":170},{"l":"وسط","p":195},{"l":"كبير","p":245}]},{"n":"فور سيزون","d":"رب فاهيتا ورب فراخ رانش ورب فراخ باربيكيو ورب مشوي","ph":"https://moamenpizza.com/assets/TBTDVAGU.jpg","h":1,"r":0,"z":[{"l":"صغير","p":175},{"l":"وسط","p":195},{"l":"كبير","p":275}]},{"n":"بيتزا ريموز","d":"محشية من جوه ومن برا، وحشو أطراف جبنة وفراخ وبسطرمة وسلامي","ph":"https://moamenpizza.com/assets/ZDLNTLRO.jpg","h":1,"r":0,"z":[{"l":"وسط","p":220},{"l":"كبير","p":280}]},{"n":"مايتي زنجر","d":"قطع فرايد تشيكن وسلامي وصوص زنجر","ph":"https://moamenpizza.com/assets/6OHWM26F.jpg","h":1,"r":0,"z":[{"l":"صغير","p":175},{"l":"وسط","p":205},{"l":"كبير","p":260}]},{"n":"بيستو","d":"صدور مشوية ومشروم وصوص بيج تيستي","ph":"https://moamenpizza.com/assets/P26TG67Q.jpg","h":1,"r":0,"z":[{"l":"صغير","p":175},{"l":"وسط","p":195},{"l":"كبير","p":255}]},{"n":"لهاليبو","d":"فراخ لهايب مشوية وصوص زنجر وفلفل هالبينو","ph":"https://moamenpizza.com/assets/7BTCM5GW.jpg","h":1,"r":0,"z":[{"l":"صغير","p":175},{"l":"وسط","p":200},{"l":"كبير","p":250}]}]},{"id":"sand-chicken","title":"ساندوتشات فراخ","note":"","legend":"","items":[{"n":"سوبر كرانشي","d":"","ph":"https://moamenpizza.com/assets/OUGQJ7AN.jpg","h":1,"r":0,"p":100},{"n":"بانيه","d":"","ph":"https://moamenpizza.com/assets/UF6KAL4E.jpg","h":1,"r":0,"p":95},{"n":"شيش","d":"","ph":"https://moamenpizza.com/assets/VJFFTQRO.jpg","h":1,"r":0,"p":105},{"n":"فاهيتا فراخ بالموزاريلا","d":"","ph":"https://moamenpizza.com/assets/S64E32YN.jpg","h":1,"r":0,"p":100},{"n":"كوردن بلو","d":"فراخ وسلامي وموزاريلا","ph":"https://moamenpizza.com/assets/NRMP3BQP.jpg","h":1,"r":0,"p":105},{"n":"فراي داي","d":"شيش حار ومشروم وموزاريلا وصوص حار","ph":"https://moamenpizza.com/assets/Q73LTLKT.jpg","h":1,"r":0,"p":110}]},{"id":"sand-meat","title":"ساندوتشات لحوم","note":"","legend":"","items":[{"n":"سجق بلدي","d":"","ph":"https://moamenpizza.com/assets/WFMDR3JC.jpg","h":1,"r":0,"p":85},{"n":"كفتة فحم","d":"","ph":"https://moamenpizza.com/assets/2CHJCACD.jpg","h":1,"r":0,"p":85},{"n":"سوسيس","d":"","ph":"https://moamenpizza.com/assets/OXG5WK45.jpg","h":1,"r":0,"p":85},{"n":"شاورما","d":"","ph":"https://moamenpizza.com/assets/IJKUT2CL.jpg","h":1,"r":0,"p":115},{"n":"جمبري مقلي","d":"","ph":"https://moamenpizza.com/assets/AGZXH4SG.jpg","h":1,"r":0,"p":155}]},{"id":"crepe-chicken","title":"كريب فراخ","note":"","legend":"","items":[{"n":"جريمة","d":"كرانشي وفاهيتا ومشروم ورومي مدخن وبطاطس وميكس جبن","ph":"https://moamenpizza.com/assets/QMT65ZWJ.jpg","h":1,"r":0,"p":165},{"n":"كريب كاندي","d":"شيتوس ومشوي ورومي مدخن وصوص تكساس وشيدر","ph":"https://moamenpizza.com/assets/3VNFHWN2.jpg","h":1,"r":0,"p":170},{"n":"كريب المؤمن","d":"فرايد تشيكن وشيش وتركي مدخن وصوابع موزاريلا","ph":"https://moamenpizza.com/assets/TPPMV7ID.jpg","h":1,"r":0,"p":165},{"n":"كريب فرايد رانش","d":"فرايد تشيكن وصوص رانش","ph":"https://moamenpizza.com/assets/HMUMMQVZ.jpg","h":1,"r":0,"p":150},{"n":"نهاية العالم","d":"فراخ كرانشي وبانيه وسوسيس وفاهيتا فراخ وجبنة وبطاطس وصوصات","ph":"https://moamenpizza.com/assets/PB5HM2PW.jpg","h":1,"r":0,"p":230},{"n":"كريب العمالق (كونو)","d":"فراخ كرانشي وفراخ بانيه وفراخ مشوي ورومي مدخن وصوصات وبطاطس","ph":"https://moamenpizza.com/assets/YGQCYEUI.jpg","h":1,"r":0,"p":170},{"n":"ميجا بايتس","d":"قطع فرايد تشيكن وصوابع شيدر مقلية وبيف بيكون وصوص تكساس","ph":"https://moamenpizza.com/assets/ZXUR5FVB.jpg","h":1,"r":0,"p":155},{"n":"تشيكن ايلاند","d":"فراخ مشوية وبسطرمة ورومي مدخن وميكس جبن وبطاطس","ph":"https://moamenpizza.com/assets/II6UPNNV.jpg","h":1,"r":0,"p":155},{"n":"فرايز تشيكن","d":"قطع فرايد وبطاطس ورومي مدخن وصوص تكساس","ph":"https://moamenpizza.com/assets/Q336GJOQ.jpg","h":1,"r":0,"p":135},{"n":"ميكس حريقة","d":"صوص زنجر ومشوي وفرايد زنجر وفلفل هالبينو","ph":"https://moamenpizza.com/assets/CX3TXJCJ.jpg","h":1,"r":0,"p":160},{"n":"سوبر كرانشي","d":"قطع فرايد ورومي مدخن وشيدر","ph":"https://moamenpizza.com/assets/7JS4AITA.jpg","h":1,"r":0,"p":145},{"n":"شيش","d":"","ph":"https://moamenpizza.com/assets/JTJJJ5TC.jpg","h":1,"r":0,"p":170},{"n":"كوردن بلو","d":"بانيه فريش وسلامي وبسطرمة","ph":"https://moamenpizza.com/assets/TG2BGHK3.jpg","h":1,"r":0,"p":155},{"n":"بانيه فريش","d":"","ph":"https://moamenpizza.com/assets/63CLNNX3.jpg","h":1,"r":0,"p":150},{"n":"اكستريم","d":"فراخ مشوية وفاهيتا وكرانشي وشيدر","ph":"https://moamenpizza.com/assets/3HHHEBS4.jpg","h":1,"r":0,"p":160},{"n":"ميكس فراخ","d":"كرانشي وفاهيتا ورومي مدخن وشيدر","ph":"https://moamenpizza.com/assets/TC4W3QQD.jpg","h":1,"r":0,"p":160},{"n":"تشيكن باربيكيو","d":"شيش وسلامي وصوص باربيكيو","ph":"https://moamenpizza.com/assets/VBETH6DT.jpg","h":1,"r":0,"p":160},{"n":"شيتوس","d":"فرايد تشيكن وشيدر ورومي مدخن وبسطرمة","ph":"https://moamenpizza.com/assets/TQZPUYWE.jpg","h":1,"r":0,"p":155},{"n":"فاهيتا فراخ","d":"","ph":"https://moamenpizza.com/assets/FHYMGGHL.jpg","h":1,"r":0,"p":150},{"n":"مايتي زنجر","d":"فرايد زنجر حار وسلامي وصوص زنجر وكبيري","ph":"https://moamenpizza.com/assets/UUWUGSIR.jpg","h":1,"r":0,"p":165},{"n":"لهاليبو","d":"فراخ مشوية حار وصوص زنجر وفلفل هالبينو","ph":"https://moamenpizza.com/assets/ZLH5FPIQ.jpg","h":1,"r":0,"p":160}]},{"id":"crepe-meat","title":"كريب لحوم","note":"","legend":"","items":[{"n":"برجر هاند ميد","d":"قطعة برجر 200 جم وشيدر وبيف بيكون وصوص بيج تيستي","ph":"https://moamenpizza.com/assets/M5Y4IVS3.jpg","h":1,"r":0,"p":135},{"n":"شاورما","d":"","ph":"https://moamenpizza.com/assets/XCDZ5RBL.jpg","h":1,"r":0,"p":155},{"n":"بسطرمة مع ميكس جبن","d":"","ph":"https://moamenpizza.com/assets/BBVZ4SIS.jpg","h":1,"r":0,"p":125},{"n":"سوسيس مع ميكس جبن","d":"","ph":"https://moamenpizza.com/assets/SJQTM5VI.jpg","h":1,"r":0,"p":125},{"n":"سجق بلدي","d":"","ph":"https://moamenpizza.com/assets/4OJZUYTB.jpg","h":1,"r":0,"p":135},{"n":"ميكس لحوم","d":"سجق بلدي وبرجر وسوسيس وسلامي","ph":"https://moamenpizza.com/assets/64FW2LIH.jpg","h":1,"r":0,"p":165},{"n":"كفتة فحم","d":"","ph":"https://moamenpizza.com/assets/TCVLV7UG.jpg","h":1,"r":0,"p":140},{"n":"اكستريم لحمة","d":"برجر وكفتة وسلامي","ph":"https://moamenpizza.com/assets/5TAMXZWP.jpg","h":1,"r":0,"p":155},{"n":"كريب بازوكا","d":"برجر لحمة وشاورما وبطاطس وميكس جبن","ph":"https://moamenpizza.com/assets/TNSGR3KI.jpg","h":1,"r":0,"p":155}]},{"id":"crepe-cheese","title":"كريب جن","note":"","legend":"","items":[{"n":"ميكس جن","d":"موزاريلا وكبيري وجبنة رومي وشيدر","ph":"https://moamenpizza.com/assets/JWG6TDHW.jpg","h":1,"r":0,"p":85},{"n":"بطاطس بالجبنة الرومي","d":"","ph":"https://moamenpizza.com/assets/FGBFGPXA.jpg","h":1,"r":0,"p":75}]},{"id":"crepe-sea","title":"كريب بحريات","note":"","legend":"","items":[{"n":"جمبري مقلي","d":"","ph":"https://moamenpizza.com/assets/TBQLS6GX.jpg","h":1,"r":0,"p":225},{"n":"سي فود مقلي","d":"جمبري وكابوريا","ph":"https://moamenpizza.com/assets/DM3AP5IR.jpg","h":1,"r":0,"p":235}]},{"id":"meals","title":"وجبات","note":"كل الوجبات بتتقدم مع بطاطس وعيش وكاتشب ومايو ومخلل، وإضافة رز بـ 20 جنيه","legend":"","items":[{"n":"وجبة تندر","d":"حار أو بارد، قطع تندر","ph":"https://moamenpizza.com/assets/P2NMS3FK.jpg","h":1,"r":1,"p":150,"hr":1},{"n":"وجبة كفتة","d":"رب كفتة","ph":"https://moamenpizza.com/assets/WD7V3RGU.jpg","h":1,"r":1,"p":165},{"n":"وجبة بانيه فريش","d":"5 قطع","ph":"https://moamenpizza.com/assets/MABONL53.jpg","h":1,"r":1,"p":150},{"n":"وجبة شيش","d":"رب شيش","ph":"https://moamenpizza.com/assets/23O65JTC.jpg","h":1,"r":1,"p":155}]},{"id":"fatta","title":"فتا","note":"","legend":"","items":[{"n":"فتة شاورما","d":"","ph":"https://moamenpizza.com/assets/I2LUGGTN.jpg","h":1,"r":0,"p":165},{"n":"فتة فراخ ريزو","d":"","ph":"https://moamenpizza.com/assets/REQRZXUU.jpg","h":1,"r":0,"p":150},{"n":"فتة سجق بلدي","d":"","ph":"https://moamenpizza.com/assets/6SHTNMYB.jpg","h":1,"r":0,"p":140},{"n":"فتة شيش","d":"","ph":"https://moamenpizza.com/assets/MYHIFHYQ.jpg","h":1,"r":0,"p":160},{"n":"فتة سي فود","d":"","ph":"https://moamenpizza.com/assets/UBEMLMOA.jpg","h":1,"r":0,"p":215},{"n":"فتة ميكس المؤمن","d":"نص شاورما لحمة ونص شاورما فراخ","ph":"https://moamenpizza.com/assets/S45A7W4L.jpg","h":1,"r":0,"p":160},{"n":"فتة فراخ مشوية","d":"","ph":"https://moamenpizza.com/assets/Q5MIMGSI.jpg","h":1,"r":0,"p":150}]},{"id":"drinks","title":"المشروبات","note":"","legend":"","items":[{"n":"كولا","d":"","ph":"https://moamenpizza.com/assets/Z5U2IMQC.jpg","h":0,"r":0,"p":25},{"n":"بيج كولا","d":"","ph":"https://moamenpizza.com/assets/TJZ6IJBS.jpg","h":0,"r":0,"p":15}]},{"id":"starters","title":"المقبلات","note":"","legend":"","items":[{"n":"كلو سلو","d":"","ph":"https://moamenpizza.com/assets/QFITEP63.jpg","h":1,"r":0,"p":35},{"n":"بطاطس كبير","d":"","ph":"https://moamenpizza.com/assets/ZFEOAUBH.jpg","h":1,"r":0,"p":60},{"n":"بطاطس","d":"","ph":"https://moamenpizza.com/assets/CJZ2XUOP.jpg","h":1,"r":0,"p":45},{"n":"بطاطس شيدر هالبينو","d":"","ph":"https://moamenpizza.com/assets/7YYVBLRI.jpg","h":1,"r":0,"p":75},{"n":"بطاطس بالفرايد تشيكن","d":"","ph":"https://moamenpizza.com/assets/3G5FVV4Z.jpg","h":1,"r":0,"p":95},{"n":"بطاطس برجر","d":"بطاطس بقطع البرجر وقطع السلامي وصوص تكساس","ph":"https://moamenpizza.com/assets/G4OZLEG2.jpg","h":1,"r":0,"p":130}]},{"id":"sauces","title":"الصوصات","note":"","legend":"كل الصوصات بنفس السعر","items":[{"n":"صوص بيج تيستي","d":"","ph":"https://moamenpizza.com/assets/JXFZXZE6.jpg","h":0,"r":0,"p":30},{"n":"صوص رانش","d":"","ph":"https://moamenpizza.com/assets/77ZHWUJZ.jpg","h":0,"r":0,"p":30},{"n":"صوص ثومية","d":"","ph":"https://moamenpizza.com/assets/46H7B3FD.jpg","h":0,"r":0,"p":30},{"n":"صوص زنجر","d":"","ph":"https://moamenpizza.com/assets/ELY7J7S6.jpg","h":0,"r":0,"p":30},{"n":"صوص شيدر","d":"","ph":"https://moamenpizza.com/assets/LUBJ3PBL.jpg","h":0,"r":0,"p":30},{"n":"صوص باربيكيو","d":"","ph":"https://moamenpizza.com/assets/VMIWYIGH.jpg","h":0,"r":0,"p":30}]}],"zones":[{"name":"السلام 1","fee":20},{"name":"السلام 2","fee":25},{"name":"التوفيقية","fee":25},{"name":"الاسعاف","fee":25},{"name":"الكوثر","fee":30},{"name":"الفردوس","fee":30},{"name":"الرحاب","fee":30},{"name":"النهضة","fee":30},{"name":"الحرية","fee":30},{"name":"المستقبل","fee":30},{"name":"فيصل","fee":30},{"name":"الصباح","fee":30},{"name":"التعاونيات","fee":30},{"name":"البحر الأحمر","fee":30},{"name":"الدلتا","fee":30},{"name":"اسبيكو","fee":30},{"name":"الحزفيين","fee":30},{"name":"مبارك","fee":30},{"name":"الشهداء","fee":35},{"name":"عدلي منصور","fee":35},{"name":"أحمد زويل","fee":35},{"name":"الملك عبدالله","fee":35},{"name":"المعمل","fee":40},{"name":"الأنانيب","fee":40},{"name":"عرب المعمل","fee":40},{"name":"الإيمان","fee":40},{"name":"شارع ناصر","fee":40},{"name":"المثلث","fee":40},{"name":"الأربعين","fee":40},{"name":"شارع النيل","fee":40},{"name":"الزراير","fee":40},{"name":"الملاحة","fee":40},{"name":"المدينة المنورة","fee":40},{"name":"الباسل","fee":40},{"name":"حي الكويت","fee":40},{"name":"العبور","fee":40},{"name":"الأمل","fee":40},{"name":"المميز","fee":40},{"name":"أكتوبر","fee":40},{"name":"السويس","fee":45},{"name":"الغريب","fee":45},{"name":"زرب","fee":45},{"name":"الهويس","fee":45},{"name":"الصفا","fee":50},{"name":"الكبانون","fee":50},{"name":"الشيخ زايد","fee":50},{"name":"بورتوفيق","fee":50},{"name":"حوض الدرس","fee":50},{"name":"الكورنيش","fee":50},{"name":"السماد","fee":70},{"name":"كهرباء عتاقة","fee":70},{"name":"جبلاية الفار","fee":70},{"name":"أبو عارف","fee":70},{"name":"قرية عامر","fee":100},{"name":"منطقة 46","fee":100},{"name":"السويس والصلب","fee":120},{"name":"أبو حسين","fee":120},{"name":"أبو سيال","fee":120},{"name":"العمدة","fee":120},{"name":"الأدبية","fee":150}],"phone":"201118752752","phoneShow":"01118752752"};
+const WA = DATA.phone;
+const ZONES = DATA.zones;
+const RICE = 20;
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = (n)=>Number(n).toLocaleString('en-US');
+
+/* arabic-normalized search key */
+const AR_MAP = {'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ئ':'ي','ؤ':'و','ة':'ه','ﻻ':'لا'};
+function norm(s){
+  return String(s||'')
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[أإآٱىئةؤﻻ]/g,c=>AR_MAP[c]||c)
+    .replace(/[^\u0621-\u064Aa-zA-Z0-9 ]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim().toLowerCase();
+}
+
+/* ---------- data index ---------- */
+const ALL = [];
+const SECTIONS = DATA.sections.map((s,si)=>{
+  s.items.forEach((it,ii)=>{
+    it.id = s.id+':'+ii;
+    it.sid = s.id; it.stitle = s.title;
+    it.base = it.p!=null ? it.p : (it.z && it.z.length ? Math.min(...it.z.map(x=>x.p)) : 0);
+    it.k = norm(it.n+' '+(it.d||'')+' '+s.title);
+    ALL.push(it);
+  });
+  return s;
+});
+const byId = new Map(ALL.map(i=>[i.id,i]));
+
+/* ---------- state ---------- */
+const S = {
+  cart: JSON.parse(localStorage.getItem('mn_trial_cart')||'[]'),
+  favs: new Set(JSON.parse(localStorage.getItem('mn_trial_favs')||'[]')),
+  zone: localStorage.getItem('mn_trial_zone')||'',
+  mode: localStorage.getItem('mn_trial_mode')||'delivery',
+  pay: localStorage.getItem('mn_trial_pay')||'cash',
+  name: localStorage.getItem('mn_trial_name')||'',
+  addr: localStorage.getItem('mn_trial_addr')||'',
+  note: '',
+  q: '',
+  favOnly: false,
+};
+const save = ()=>{ localStorage.setItem('mn_trial_cart',JSON.stringify(S.cart));
+  localStorage.setItem('mn_trial_favs',JSON.stringify([...S.favs]));
+  localStorage.setItem('mn_trial_zone',S.zone); localStorage.setItem('mn_trial_mode',S.mode);
+  localStorage.setItem('mn_trial_pay',S.pay); localStorage.setItem('mn_trial_name',S.name);
+  localStorage.setItem('mn_trial_addr',S.addr); };
+
+const count = ()=>S.cart.reduce((a,l)=>a+l.qty,0);
+const subtotal = ()=>S.cart.reduce((a,l)=>a+l.qty*l.price,0);
+const zoneFee = ()=>{ const z = ZONES.find(z=>z.name===S.zone); return (S.mode==='delivery'&&z)?z.fee:0; };
+const total = ()=>subtotal()+zoneFee();
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){ const t=$('#toast'); t.firstElementChild.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1900); }
+
+/* ---------- chips ---------- */
+function chips(){
+  const c = $('#chips');
+  const favN = S.favs.size;
+  let h = `<button class="chip fav ${S.favOnly?'on':''}" data-fav="1">${heart(11)} المفضلة <span class="n">${favN||''}</span></button>`;
+  h += SECTIONS.map(s=>`<button class="chip" data-go="${s.id}">${esc(s.title)} <span class="n">${s.items.length}</span></button>`).join('');
+  c.innerHTML = h;
+}
+function heart(sz){
+  return `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 7a4 4 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg>`;
+}
+
+/* ---------- product card ---------- */
+function priceHTML(it){
+  if (it.op) return `<span class="now">${money(it.p)}</span><span class="cur">ج</span><span class="old">${money(it.op)}</span>`;
+  if (it.z) return `<span class="now">${money(it.base)}</span><span class="cur">ج</span><span class="old" style="text-decoration:none">· ${it.z.length} أحجام</span>`;
+  return `<span class="now">${money(it.p)}</span><span class="cur">ج</span>`;
+}
+function cardHTML(it){
+  const fav = S.favs.has(it.id);
+  return `<article class="card" data-open="${it.id}">
+    <img class="thumb" src="${it.ph}" alt="${esc(it.n)}" loading="lazy" decoding="async" width="92" height="92">
+    <div class="body">
+      <h3>${esc(it.n)}</h3>
+      ${it.d?`<div class="d">${esc(it.d)}</div>`:''}
+      <div class="row">
+        <div class="price">${priceHTML(it)}</div>
+        <button class="add ${it.z?'sz':''}" data-add="${it.id}" aria-label="أضف ${esc(it.n)}">${it.z?'اختار':'+'}</button>
+      </div>
+    </div>
+    <button class="fav ${fav?'on':''}" data-fav-item="${it.id}" aria-label="المفضلة">${heart(15)}</button>
+  </article>`;
+}
+
+/* ---------- sections render ---------- */
+function renderSections(){
+  const box = $('#content');
+  const offers = SECTIONS[0];
+  let h = '';
+  h += `<section class="sec" id="s-offers" style="padding-top:18px">
+    <div class="sec-head"><h2>العروض</h2><span class="cnt">${offers.items.length} عرض · لفترة محدودة</span></div>
+    <div class="rail">${offers.items.map(it=>{
+      const off = it.op? Math.round((1-it.p/it.op)*100) : 0;
+      return `<div class="ocard" data-open="${it.id}" role="button" tabindex="0">
+        <div class="ph"><img src="${it.ph}" alt="${esc(it.n)}" loading="lazy" decoding="async">${off?`<span class="off">خصم ${off}%</span>`:''}</div>
+        <div class="bd">
+          <h3>${esc(it.n)}</h3>
+          <div class="d">${esc(it.d||'')}</div>
+          <div class="ft"><div class="price"><span class="now">${money(it.p)}</span><span class="cur">ج</span><span class="old">${money(it.op||0)}</span></div>
+          <button class="add" data-add="${it.id}">+</button></div>
+        </div>
+      </div>`;
+    }).join('')}</div>
+  </section>`;
+
+  for (const s of SECTIONS.slice(1)){
+    h += `<section class="sec" id="s-${s.id}">
+      <div class="sec-head"><h2>${esc(s.title)}</h2><span class="cnt">${s.items.length} صنف</span></div>
+      ${s.note?`<div class="sec-note">${esc(s.note)}</div>`:''}
+      ${s.legend?`<div class="legend">${esc(s.legend)}</div>`:''}
+      <div class="list">${s.items.map(cardHTML).join('')}</div>
+    </section>`;
+  }
+  box.innerHTML = h;
+}
+
+/* ---------- search ---------- */
+function renderSearch(){
+  const q = norm(S.q);
+  const box = $('#content');
+  const hits = ALL.filter(it=>it.k.includes(q));
+  if (!hits.length){
+    box.innerHTML = `<div class="empty"><div class="big">🔎</div><h3>مفيش حاجة بالاسم ده</h3>
+      <div>جرّب كلمة تانية، أو اختار من الأقسام:</div>
+      <div class="sugg">${['بيتزا','برجر','كريب','فرايد','شاورما','فتة','صوص'].map(w=>`<button data-sug="${w}">${w}</button>`).join('')}</div></div>`;
+    return;
+  }
+  const grouped = {};
+  hits.forEach(it=>{ (grouped[it.stitle] = grouped[it.stitle]||[]).push(it); });
+  let h = `<section class="sec" style="padding-top:16px"><div class="sec-head"><h2>نتائج البحث</h2><span class="cnt">${hits.length} نتيجة</span></div><div class="list">`;
+  h += hits.map(cardHTML).join('');
+  h += `</div></section>`;
+  box.innerHTML = h;
+}
+function renderFavs(){
+  const box = $('#content');
+  const hits = ALL.filter(it=>S.favs.has(it.id));
+  if (!hits.length){
+    box.innerHTML = `<div class="empty"><div class="big">🤍</div><h3>لسه مفيش مفضلة</h3><div>دوس على القلب في أي صنف وهتلاقيه هنا.</div></div>`;
+    return;
+  }
+  box.innerHTML = `<section class="sec" style="padding-top:16px"><div class="sec-head"><h2>المفضلة</h2><span class="cnt">${hits.length} صنف</span></div><div class="list">${hits.map(cardHTML).join('')}</div></section>`;
+}
+function refresh(){
+  chips();
+  if (S.q.trim()) renderSearch();
+  else if (S.favOnly) renderFavs();
+  else renderSections();
+  syncBar();
+}
+
+/* ---------- sheets ---------- */
+function openSheet(el){ $('#scrim').classList.add('show'); el.classList.add('show'); document.body.style.overflow='hidden'; }
+function closeSheets(){ $$('.sheet').forEach(s=>s.classList.remove('show')); $('#scrim').classList.remove('show'); document.body.style.overflow=''; }
+
+/* ---------- quick view ---------- */
+let QV = null;
+function openQV(id){
+  const it = byId.get(id); if(!it) return;
+  QV = { it, si: it.z?0:null, heat:'', rice:false, note:'', qty:1 };
+  $('#qvBody').innerHTML = `<div class="qv">
+    <div class="qv-ph"><img src="${it.ph}" alt="${esc(it.n)}"><div class="fade"></div></div>
+    <h3>${esc(it.n)}</h3>
+    ${it.d?`<div class="d">${esc(it.d)}</div>`:''}
+    ${it.z?`<div class="opt"><div class="opt-l">اختار الحجم</div><div class="pills" id="qvSizes">${it.z.map((z,i)=>`<button class="pill ${i===0?'on':''}" data-si="${i}">${esc(z.l)} <span class="p">${money(z.p)} ج</span></button>`).join('')}</div></div>`:''}
+    ${it.h?`<div class="opt"><div class="opt-l">حار ولا عادي؟ ${it.hr?'<span style="color:#D8392A">(مطلوب)</span>':'(اختياري)'}</div><div class="pills" id="qvHeat"><button class="pill" data-heat="حار">حار 🌶️</button><button class="pill" data-heat="عادي">عادي</button></div></div>`:''}
+    ${it.r?`<div class="opt"><div class="opt-l">مع رز؟ <span style="font-weight:500">(+${RICE} ج)</span></div><div class="pills" id="qvRice"><button class="pill" data-rice="1">أيوة، مع رز</button></div></div>`:''}
+    <div class="opt"><div class="opt-l">ملاحظات (اختياري)</div><input class="notein" id="qvNote" placeholder="مثلاً: من غير بصل، صوص زيادة…"></div>
+  </div>`;
+  qvFoot();
+  openSheet($('#qv'));
+  const n = $('#qvNote'); n.value = QV.note;
+  n.addEventListener('input', ()=>{ QV.note = n.value; });
+}
+function qvPrice(){
+  const it = QV.it;
+  let p = it.z ? it.z[QV.si].p : it.p;
+  if (QV.rice) p += RICE;
+  return p;
+}
+function qvFoot(){
+  const it = QV.it;
+  const needHeat = it.hr && !QV.heat;
+  $('#qvFoot').innerHTML = `
+    <div class="qty"><button data-q="-1" ${QV.qty<=1?'disabled':''}>−</button><span>${QV.qty}</span><button data-q="1">+</button></div>
+    <button class="addbig" id="qvAdd" ${needHeat?'disabled':''}>${needHeat?'اختار حار أو عادي':'أضف للسلة · '+money(qvPrice()*QV.qty)+' ج'}</button>`;
+}
+function addLine(it, sizeLabel, price, heat, rice, note, qty){
+  const key = [it.id, sizeLabel||'', heat||'', rice?'r':'', note||''].join('|');
+  const ex = S.cart.find(l=>l.key===key);
+  if (ex) ex.qty += qty;
+  else S.cart.push({ key, id:it.id, name:it.n, ph:it.ph, size:sizeLabel||'', price, qty, heat:heat||'', rice:!!rice, note:note||'' });
+  save(); syncBar();
+}
+function syncBar(){
+  const n = count();
+  $('#cartBadge').textContent = n;
+  $('#cartBtn').classList.toggle('has', n>0);
+  const bar = $('#cartbar');
+  bar.classList.toggle('show', n>0);
+  $('#barCount').textContent = n + (n===1?' صنف':' أصناف');
+  $('#barTotal').textContent = money(subtotal()) + ' ج';
+}
+
+/* ---------- cart ---------- */
+function cartHTML(){
+  if (!S.cart.length){
+    return `<div class="empty"><div class="big">🛒</div><h3>السلة فاضية</h3><div>اختار أصنافك من المنيو واضغط «أضف».</div>
+      <div class="sugg"><button data-close>أرجع للمنيو</button></div></div>`;
+  }
+  const lines = S.cart.map((l,i)=>{
+    const mt = [l.size, l.heat, l.rice?'مع رز':'', l.note].filter(Boolean).join(' · ');
+    return `<div class="line">
+      <img src="${l.ph}" alt="" loading="lazy">
+      <div class="b">
+        <div class="nm">${esc(l.name)}</div>
+        ${mt?`<div class="mt">${esc(mt)}</div>`:''}
+        <div class="lp">${money(l.price*l.qty)} ج</div>
+        <button class="rm" data-rm="${i}">شيل</button>
+      </div>
+      <div class="stepper"><button data-lq="${i}:-1">−</button><span>${l.qty}</span><button data-lq="${i}:1">+</button></div>
+    </div>`;
+  }).join('');
+  const z = ZONES.find(z=>z.name===S.zone);
+  const fee = zoneFee();
+  return `${lines}
+  <div class="mode">
+    <button data-mode="delivery" class="${S.mode==='delivery'?'on':''}">توصيل</button>
+    <button data-mode="pickup" class="${S.mode==='pickup'?'on':''}">استلام من الفرع</button>
+  </div>
+  ${S.mode==='delivery'?`<div class="field"><label>منطقة التوصيل</label>
+    <button class="zonebtn ${z?'sel':''}" id="zoneOpen"><span>${z?esc(z.name):'اختار منطقتك'}</span><span class="fee">${z?money(z.fee)+' ج':'—'}</span></button></div>`
+   :`<div class="hint">الاستلام من: السويس، شارع عمائر صيدلية، أمام صيدلية العرب.</div>`}
+  <div class="field"><label>طريقة الدفع</label>
+    <div class="pay">
+      <button data-pay="cash" class="${S.pay==='cash'?'on':''}">كاش عند الاستلام</button>
+      <button data-pay="vodafone" class="${S.pay==='vodafone'?'on':''}">فودافون كاش</button>
+    </div></div>
+  <div class="field"><label>الاسم</label><input id="cName" value="${esc(S.name)}" placeholder="اسمك"></div>
+  ${S.mode==='delivery'?`<div class="field"><label>العنوان بالتفصيل</label><input id="cAddr" value="${esc(S.addr)}" placeholder="شارع، رقم عمارة، دور، علامة مميزة"></div>`:''}
+  <div class="field"><label>ملاحظات على الطلب (اختياري)</label><input id="cNote" placeholder="أي حاجة تحب نقولها للمطعم"></div>
+  <div class="sum">
+    <div class="r"><span>المجموع الفرعي</span><span>${money(subtotal())} ج</span></div>
+    <div class="r"><span>التوصيل${z?' — '+esc(z.name):''}</span><span>${fee?money(fee)+' ج':'—'}</span></div>
+    <div class="r tot"><span>الإجمالي</span><span>${money(total())} ج</span></div>
+  </div>
+  <div class="hint">كود العميل المتكرر <b>MOAMEN10</b> — كل طلبين في الشهر = خصم ١٠٪ على الأصناف العادية (مش على العروض). اكتبه في ملاحظات الطلب.</div>`;
+}
+function cartReady(){
+  const z = ZONES.find(z=>z.name===S.zone);
+  return S.cart.length>0 && S.name.trim().length>1 && (S.mode==='pickup' || (S.addr.trim().length>3 && !!z));
+}
+function waMessage(){
+  const body = S.cart.map(l=>{
+    const ex = [l.heat, l.rice?'مع رز':'', l.note].filter(Boolean).join('، ');
+    return `${l.qty} × ${l.name}${l.size?' ('+l.size+')':''} = ${l.qty*l.price} جنيه${ex?'\n   ملاحظة: '+ex:''}`;
+  }).join('\n');
+  const z = ZONES.find(z=>z.name===S.zone);
+  const fee = zoneFee();
+  const note = ($('#cNote')?.value||'').trim();
+  let m = `طلب جديد من منيو المؤمن\n\n${body}\n\nالمجموع الفرعي: ${subtotal()} جنيه`;
+  if (S.mode==='delivery' && z) m += `\nالمنطقة: ${z.name}\nسعر التوصيل: ${z.fee} جنيه`;
+  m += `\nالإجمالي: ${total()} جنيه\n\nطريقة الدفع: ${S.pay==='vodafone'?'فودافون كاش (هبعت صورة التحويل)':'كاش عند الاستلام'}`;
+  m += `\nالاسم: ${S.name}\nطريقة الاستلام: ${S.mode==='pickup'?'استلام من الفرع':'توصيل'}`;
+  if (S.mode==='delivery') m += `\nالعنوان: ${S.addr}`;
+  if (note) m += `\nملاحظات: ${note}`;
+  return m;
+}
+function cartFoot(){
+  const ok = cartReady();
+  $('#cartFoot').innerHTML = `
+    <div style="flex:1 1 auto">
+      <div style="font-size:11px;color:var(--muted)">الإجمالي</div>
+      <div style="font-size:18px;font-weight:800">${money(total())} ج</div>
+    </div>
+    ${ok
+      ? `<a class="addbig" style="flex:0 0 auto;padding:0 18px;text-decoration:none" href="https://wa.me/${WA}?text=${encodeURIComponent(waMessage())}" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>`
+      : `<button class="addbig" disabled>${!S.cart.length?'السلة فاضية':(!S.name.trim()?'اكتب اسمك':'كمّل العنوان والمنطقة')}</button>`}`;
+}
+function openCart(){
+  $('#cartBody').innerHTML = cartHTML();
+  cartFoot(); openSheet($('#cart'));
+}
+function reCart(){ $('#cartBody').innerHTML = cartHTML(); cartFoot(); syncBar(); }
+
+/* ---------- zones ---------- */
+function openZones(){
+  $('#zoneBody').innerHTML = `<input class="zsearch" id="zq" placeholder="ابحث باسم المنطقة" autocomplete="off">
+    <div id="zlist">${ZONES.map(z=>`<button class="zrow ${z.name===S.zone?'on':''}" data-z="${esc(z.name)}"><span>${esc(z.name)}</span><span class="f">${money(z.fee)} ج</span></button>`).join('')}</div>`;
+  openSheet($('#zones'));
+  $('#zq').addEventListener('input', e=>{
+    const q = norm(e.target.value);
+    const list = ZONES.filter(z=>norm(z.name).includes(q));
+    $('#zlist').innerHTML = list.length? list.map(z=>`<button class="zrow ${z.name===S.zone?'on':''}" data-z="${esc(z.name)}"><span>${esc(z.name)}</span><span class="f">${money(z.fee)} ج</span></button>`).join('')
+      : `<div class="empty" style="padding:24px">مفيش منطقة بالاسم ده</div>`;
+  });
+}
+
+/* ---------- favourites ---------- */
+function toggleFav(id){
+  if (S.favs.has(id)) S.favs.delete(id); else S.favs.add(id);
+  save();
+  const it = byId.get(id);
+  $$(`[data-fav-item="${id}"]`).forEach(b=>b.classList.toggle('on', S.favs.has(id)));
+  const c = $('[data-fav]'); if (c) c.querySelector('.n').textContent = S.favs.size||'';
+  if (S.favOnly) renderFavs();
+  toast(S.favs.has(id)? 'اتضاف للمفضلة' : 'اتشال من المفضلة');
+}
+
+/* ---------- navigation ---------- */
+function gotoSection(id){
+  S.q=''; S.favOnly=false; $('#q').value=''; $('#searchWrap').classList.remove('has');
+  refresh();
+  const el = document.getElementById('s-'+id);
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener('click', e=>{
+  const t = e.target;
+
+  const add = t.closest('[data-add]');
+  if (add){
+    e.preventDefault(); e.stopPropagation();
+    const it = byId.get(add.dataset.add);
+    if (!it) return;
+    if (it.z) { openQV(it.id); }
+    else { addLine(it,'',it.p,'',false,'',1); toast('اتضاف: '+it.n); }
+    return;
+  }
+  const op = t.closest('[data-open]');
+  if (op){ openQV(op.dataset.open); return; }
+
+  const fv = t.closest('[data-fav-item]');
+  if (fv){ e.preventDefault(); e.stopPropagation(); toggleFav(fv.dataset.favItem); return; }
+
+  const go = t.closest('[data-go]');
+  if (go){ gotoSection(go.dataset.go); return; }
+  const fb = t.closest('[data-fav]');
+  if (fb){ S.favOnly = !S.favOnly; S.q=''; $('#q').value=''; $('#searchWrap').classList.remove('has'); refresh(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const sug = t.closest('[data-sug]');
+  if (sug){ $('#q').value = sug.dataset.sug; S.q = sug.dataset.sug; $('#searchWrap').classList.add('has'); renderSearch(); return; }
+
+  if (t.closest('[data-close]')){ closeSheets(); return; }
+  if (t.id==='scrim'){ closeSheets(); return; }
+  if (t.closest('#cartBtn') || t.closest('#barGo')){ openCart(); return; }
+  if (t.closest('#zoneOpen')){ openZones(); return; }
+
+  /* quick view controls */
+  const si = t.closest('[data-si]');
+  if (si){ QV.si = +si.dataset.si; $$('#qvSizes .pill').forEach(p=>p.classList.toggle('on', p===si)); qvFoot(); return; }
+  const ht = t.closest('[data-heat]');
+  if (ht){ const v = ht.dataset.heat; QV.heat = (QV.heat===v? '' : v); $$('#qvHeat .pill').forEach(p=>p.classList.toggle('on', p.dataset.heat===QV.heat)); qvFoot(); return; }
+  const rc = t.closest('[data-rice]');
+  if (rc){ QV.rice = !QV.rice; rc.classList.toggle('on', QV.rice); qvFoot(); return; }
+  const qb = t.closest('[data-q]');
+  if (qb){ QV.qty = Math.max(1, QV.qty + (+qb.dataset.q)); qvFoot(); return; }
+  if (t.closest('#qvAdd')){
+    const it = QV.it;
+    const label = it.z ? it.z[QV.si].l : '';
+    addLine(it, label, qvPrice(), QV.heat, QV.rice, (QV.note||'').trim(), QV.qty);
+    closeSheets(); toast('اتضاف للسلة: '+it.n);
+    return;
+  }
+
+  /* cart controls */
+  const lq = t.closest('[data-lq]');
+  if (lq){
+    const [i,d] = lq.dataset.lq.split(':').map(Number);
+    const l = S.cart[i]; if (!l) return;
+    l.qty += d;
+    if (l.qty<=0) S.cart.splice(i,1);
+    save(); reCart(); return;
+  }
+  const rm = t.closest('[data-rm]');
+  if (rm){ S.cart.splice(+rm.dataset.rm,1); save(); reCart(); return; }
+  const md = t.closest('[data-mode]');
+  if (md){ S.mode = md.dataset.mode; save(); reCart(); return; }
+  const py = t.closest('[data-pay]');
+  if (py){ S.pay = py.dataset.pay; save(); reCart(); return; }
+  const zr = t.closest('[data-z]');
+  if (zr){ S.zone = zr.dataset.z; save(); closeSheets(); openCart(); return; }
+});
+
+document.addEventListener('input', e=>{
+  const id = e.target.id;
+  if (id==='cName'){ S.name = e.target.value; save(); cartFoot(); }
+  else if (id==='cAddr'){ S.addr = e.target.value; save(); cartFoot(); }
+  else if (id==='cNote'){ S.note = e.target.value; cartFoot(); }
+});
+
+$('#q').addEventListener('input', e=>{
+  S.q = e.target.value;
+  $('#searchWrap').classList.toggle('has', !!S.q);
+  if (S.q.trim()) renderSearch(); else if (S.favOnly) renderFavs(); else renderSections();
+  window.scrollTo({top:0});
+});
+$('#qclr').addEventListener('click', ()=>{ S.q=''; $('#q').value=''; $('#searchWrap').classList.remove('has'); refresh(); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeSheets(); });
+
+/* ---------- scrollspy ---------- */
+let spy;
+function initSpy(){
+  if (spy) spy.disconnect();
+  const secs = $$('.sec');
+  spy = new IntersectionObserver(entries=>{
+    for (const en of entries){
+      if (en.isIntersecting){
+        const id = en.target.id.replace('s-','');
+        $$('.chip[data-go]').forEach(c=>c.classList.toggle('on', c.dataset.go===id));
+        const on = $(`.chip[data-go="${id}"]`);
+        if (on) on.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+        break;
+      }
+    }
+  }, {rootMargin:'-120px 0px -68% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+
+/* ---------- init ---------- */
+$('#statItems').textContent = ALL.length;
+$('#statCats').textContent = SECTIONS.length;
+refresh();
+initSpy();
+const _rs = renderSections;
+renderSections = function(){ _rs(); initSpy(); };
+if (S.cart.length) syncBar();
+</script>
+</body>
+</html>
